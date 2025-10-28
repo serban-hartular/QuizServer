@@ -1,0 +1,18 @@
+<div class="card">
+  <div><strong>Întrebarea:</strong> <span class="qtext">{{ q.text|safe }}</span></div>
+  <hr>
+  {% if is_correct %}
+    <p class="correct">Corect ✔</p>
+  {% else %}
+    <p class="incorrect">Incorect ✘</p>
+    <p>Răspunsul tău: <strong>{{ user_answer if user_answer else "(gol)" }}</strong></p>
+  {% endif %}
+  <p>Răspuns corect: <strong>{{ q.correct }}</strong></p>
+  <p><em>{{ q.explain }}</em></p>
+  <p class="muted">Timp răspuns: {{ duration }} ms</p>
+  {% if more %}
+    <button class="btn" hx-get="/question" hx-target="#app" hx-swap="innerHTML">OK</button>
+  {% else %}
+    <button class="btn" hx-get="/result" hx-target="#app" hx-swap="innerHTML">Vezi rezultatele</button>
+  {% endif %}
+</div>

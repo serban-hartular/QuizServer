@@ -1,0 +1,30 @@
+<div>
+  <p><strong>Întrebarea {{ idx+1 }} / {{ total }}</strong></p>
+  <div class="card">
+    <div class="qtext">{{ q.text|safe }}</div>
+    <form id="quiz-form" hx-post="/submit" hx-target="#app" hx-swap="innerHTML">
+      <input type="hidden" name="q_index" value="{{ idx }}">
+      {% for opt in q.options %}
+        <label><input type="radio" name="answer" value="{{ opt['raw'] }}"> {{ opt['html']|safe }}</label><br>
+      {% endfor %}
+      <br>
+      <button type="submit" class="btn">Trimite</button>
+      {% if not no_timer %}
+        <span class="muted">(auto-submit în <span id="countdown" class="timer">{{ timer }}</span>s)</span>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% if not no_timer %}
+<script>
+(function(){
+  const form=document.getElementById('quiz-form');
+  let r={{ timer }};
+  const el=document.getElementById('countdown');
+  const iv=setInterval(()=>{
+    r--; if(el) el.textContent=r;
+    if(r<=0){ if(window.htmx){ htmx.trigger(form,'submit'); } else { form.submit(); } clearInterval(iv); }
+  },1000);
+})();
+</script>
+{% endif %}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Quiz – Timpuri verbale</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container" id="app">
+    {% if inner_template %}
+      {% include inner_template %}
+    {% else %}
+      <div hx-get="/setup" hx-trigger="load" hx-target="#app" hx-swap="innerHTML"></div>
+    {% endif %}
+  </div>
+</body>
+</html>

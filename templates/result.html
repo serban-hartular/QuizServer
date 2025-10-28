@@ -1,0 +1,23 @@
+<div>
+  <h2>Rezultate</h2>
+  <p>Ai răspuns corect la {{ correct_count }} din {{ total }} ({{ percent }}%).</p>
+  <div class="card">
+    <table>
+      <thead><tr><th>#</th><th>Întrebare</th><th>Răspuns elev</th><th>Corect</th><th>Timp (ms)</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ r['question_clean'] }}</td>
+          <td>{{ r['user_answer'] if r['user_answer'] else "—" }}</td>
+          <td>{{ r['correct'] }}</td>
+          <td>{{ r['response_ms'] }}</td>
+          <td>{% if r['is_correct'] %}✔{% else %}✘{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <br>
+  <button class="btn secondary" onclick="window.location.href='/'">Reîncepe</button>
+</div>

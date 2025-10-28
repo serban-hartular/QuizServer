@@ -1,0 +1,13 @@
+<div>
+  <h1>Configurare test</h1>
+  {% if error %}<p class="incorrect"><strong>Eroare:</strong> {{ error }}</p>{% endif %}
+  <form action="/upload" method="post" enctype="multipart/form-data">
+    <label>Încarcă fișierul CSV/TSV:</label><br>
+    <input type="file" name="file" accept=".csv,.tsv" required><br><br>
+    <label>Număr de întrebări:</label><br>
+    <input type="number" name="num_questions" min="1" value="10"><br><br>
+    <label><input type="checkbox" name="randomize"> Ordine aleatoare</label><br>
+    <label><input type="checkbox" name="no_timer"> Fără limită de timp</label><br><br>
+    <button type="submit" class="btn">Încarcă și continuă</button>
+  </form>
+</div>

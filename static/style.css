@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; background:#f6f7fb; margin:0; }
+.container { max-width:860px; margin:32px auto; background:#fff; padding:24px; border-radius:12px; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+.btn { background:#2f6fed; color:white; padding:10px 16px; border:none; border-radius:8px; cursor:pointer; }
+.btn.secondary { background:#e5e7eb; color:#111; }
+.muted { color:#666; }
+.card { background:#fafafa; border:1px solid #eee; padding:16px; border-radius:10px; }
+.timer { font-weight:bold; }
+hr { border:none; border-top:1px solid #eee; margin:10px 0; }
+input[type=file], input[type=number] { padding:6px; margin:6px 0; }
+table { width:100%; border-collapse:collapse; }
+th, td { border-bottom:1px solid #eee; padding:8px 10px; text-align:left; }
+.correct { color:#0b8a43; font-weight:700; }
+.incorrect { color:#b42318; font-weight:700; }
